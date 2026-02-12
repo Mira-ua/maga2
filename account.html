@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraSkin — Кабінет користувача</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="js/auth.js" defer></script>
+</head>
+
+<body class="dark-theme">
+
+  <!-- ================= HEADER ================= -->
+  <header class="navbar">
+    <h1>💜 AuraSkin</h1>
+
+    <nav>
+      <a href="index.html" class="nav-link">Головна</a>
+      <a href="categories.html" class="nav-link">Категорії</a>
+      <a href="goods.html" class="nav-link">Товари</a>
+      <a href="about.html" class="nav-link">Про нас</a>
+      <a href="account.html" class="nav-link active">Кабінет</a>
+    </nav>
+
+    <div class="header-right">
+      <button id="logoutGlobal" class="logout-btn" style="display:none;">Вийти</button>
+      <button class="cart-btn" onclick="window.location.href='cart.html'">🛍 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- ================= AUTH HERO ================= -->
+  <section class="auth-hero">
+    <h1>🔑 Твій кабінет AuraSkin</h1>
+    <p>Вхід до вашого особистого простору краси 💜</p>
+  </section>
+
+  <!-- ================= AUTH CARD ================= -->
+  <main class="auth container">
+    <article class="auth-card">
+      <h2>Увійти до кабінету</h2>
+
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Пароль" required />
+        <button type="submit" class="btn-primary">Увійти</button>
+      </form>
+
+      <p class="register-text">
+        Немає акаунту?
+        <a href="#" id="register-link">Створити новий</a>
+      </p>
+    </article>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    © <span id="year"></span> AURA SKIN — створено з любов’ю 💜
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

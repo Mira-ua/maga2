@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA SKIN — Категорії</title>
+
+  <!-- GLOBAL CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+ <header class="navbar">
+  <h1>💜 AuraSkin</h1>
+
+  <nav>
+    <a href="index.html" class="nav-link">Головна</a>
+    <a href="categories.html" class="nav-link">Категорії</a>
+    <a href="goods.html" class="nav-link active">Товари</a>
+    <a href="about.html" class="nav-link">Про нас</a>
+    <a href="account.html" class="nav-link">Кабінет</a>
+  </nav>
+
+  <div class="header-right">
+
+    <!-- 🔥 ПЕРЕМИКАЧ ТЕМИ -->
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <div class="toggle-circle"></div>
+    </div>
+
+    <button id="logoutGlobal" class="logout-btn">Вийти</button>
+    <button class="cart-btn" onclick="toggleCart()">🛍 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <h1>Обери категорію</h1>
+    <p>Знайди те, що підходить саме тобі — догляд, макіяж, набори та багато іншого.</p>
+  </section>
+
+  <!-- ================= CATEGORY GRID ================= -->
+  <main class="container">
+    <div class="categories-grid" id="catsGrid"></div>
+  </main>
+
+  <!-- ================= CART FAB ================= -->
+  <button class="cart-fab" onclick="toggleCart()">🛍 Кошик <span id="fabCount">0</span></button>
+
+  <!-- ================= CART PANEL ================= -->
+  <aside id="cartPanel" class="cart-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="color:var(--accent1);margin:0;">Кошик</h3>
+
+      <div>
+        <button class="btn-ghost" onclick="clearCart()">Очистити</button>
+        <button class="btn-ghost" onclick="toggleCart()">Закрити</button>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItemsWrap">
+      <div class="small">Кошик порожній</div>
+    </div>
+
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between">
+        <strong>Разом:</strong>
+        <div id="cartTotal">0 ₴</div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn-primary" style="flex:1" onclick="checkout()">Оформити</button>
+        <button class="btn-ghost" onclick="clearCart()">Видалити все</button>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- ================= SCRIPT ================= -->
+  <script>
+  /* CATEGORY DATA */
+  const categories = [
+    { id:'face',    name:'Догляд за обличчям',  desc:'Сироватки, тонери, креми.', img:'https://images.unsplash.com/photo-1589987607627-616c4f79db0c?auto=format&fit=crop&w=900&q=80' },
+    { id:'makeup',  name:'Макіяж',              desc:'Косметика для створення образу.', img:'https://images.unsplash.com/photo-1587614382346-4ec2f8a07b59?auto=format&fit=crop&w=900&q=80' },
+    { id:'hair',    name:'Догляд за волоссям',  desc:'Маски, шампуні, сироватки.', img:'https://images.unsplash.com/photo-1620912189861-2eecdd97b8ba?auto=format&fit=crop&w=900&q=80' },
+    { id:'body',    name:'Догляд за тілом',     desc:'Лосьйони, скраби і масла.', img:'https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2d?auto=format&fit=crop&w=900&q=80' },
+    { id:'suncare', name:'Сонцезахист',         desc:'SPF та сонцезахисні креми.', img:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80' },
+    { id:'sets',    name:'Подарункові набори',  desc:'Набори косметики та догляду.', img:'https://images.unsplash.com/photo-1515548218310-59f1c2c2e1b5?auto=format&fit=crop&w=900&q=80' }
+  ];
+
+  /* ========== RENDER CATEGORY CARDS ========== */
+  function renderCategories(){
+    const grid = document.getElementById("catsGrid");
+
+    grid.innerHTML = categories.map(c => `
+      <article class="cat-card">
+        <a href="goods.html?cat=${c.id}" class="cat-link">
+          <div class="cat-media">
+            <img src="${c.img}" alt="${c.name}">
+          </div>
+          <div class="cat-title">${c.name}</div>
+          <div class="cat-desc">${c.desc}</div>
+        </a>
+      </article>
+    `).join("");
+  }
+  renderCategories();
+
+
+  /* ========== SIMPLE CART (same everywhere) ========== */
+  let state = { cart: [] };
+
+  function addToCart(id, name, price, img){
+    const found = state.cart.find(i => i.id === id);
+    if(found) found.qty++;
+    else state.cart.push({id,name,price,qty:1,img});
+    renderCart();
+  }
+
+  function removeOne(id){
+    const it = state.cart.find(i=>i.id===id);
+    if(!it) return;
+    if(it.qty>1) it.qty--;
+    else state.cart = state.cart.filter(i=>i.id!==id);
+    renderCart();
+  }
+
+  function removeAllOf(id){
+    state.cart = state.cart.filter(i=>i.id!==id);
+    renderCart();
+  }
+
+  function clearCart(){
+    if(!confirm("Очистити кошик?")) return;
+    state.cart = [];
+    renderCart();
+  }
+
+  function renderCart(){
+    const wrap = document.getElementById("cartItemsWrap");
+    const fab  = document.getElementById("fabCount");
+
+    wrap.innerHTML = "";
+
+    if(!state.cart.length){
+      wrap.innerHTML = `<div class="small">Кошик порожній</div>`;
+      document.getElementById("cartTotal").textContent = "0 ₴";
+      fab.textContent = "0";
+      return;
+    }
+
+    let total = 0;
+
+    state.cart.forEach(it=>{
+      total += it.price * it.qty;
+
+      wrap.innerHTML += `
+        <div class="cart-item">
+          <img src="${it.img}">
+          <div style="flex:1">
+            <strong>${it.name}</strong>
+            <div class="small">${it.qty} × ${it.price} ₴</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn-ghost" onclick="addToCart(${it.id})">+</button>
+            <button class="btn-ghost" onclick="removeOne(${it.id})">−</button>
+            <button class="btn-ghost" onclick="removeAllOf(${it.id})">✕</button>
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById("cartTotal").textContent = total + " ₴";
+    fab.textContent = state.cart.reduce((s,i)=>s+i.qty,0);
+  }
+
+  function toggleCart(){
+    document.getElementById("cartPanel").classList.toggle("open");
+    renderCart();
+  }
+
+  function checkout(){
+    if(!state.cart.length) return alert("Кошик порожній");
+    alert("Замовлення оформлено! (демо)");
+    state.cart = [];
+    renderCart();
+  }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AURA SKIN — Товари</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="navbar">
+    <h1>💜 AuraSkin</h1>
+
+    <nav>
+      <a href="index.html" class="nav-link">Головна</a>
+      <a href="categories.html" class="nav-link">Категорії</a>
+      <a href="goods.html" class="nav-link active">Товари</a>
+      <a href="about.html" class="nav-link">Про нас</a>
+      <a href="account.html" class="nav-link">Кабінет</a>
+    </nav>
+
+    <div class="header-right">
+
+  <!-- 🔥 ПЕРЕМИКАЧ ТЕМИ -->
+  <div class="theme-toggle" onclick="toggleTheme()">
+    <div class="toggle-circle"></div>
+  </div>
+
+  <button class="cart-btn" onclick="toggleCart()">🛍 <span id="cartCount">0</span></button>
+</div>
+
+  </header>
+
+
+  <!-- ================= TITLE ================ -->
+  <section class="section-title">
+    <span>🛍 Товари</span>
+  </section>
+
+
+  <!-- ================= FILTER BAR ================= -->
+ 
+  <main class="container">
+
+    <div class="filter-bar">
+      <input id="searchInput" placeholder="Пошук...">
+      <select id="catFilter">
+        <option value="">Всі категорії</option>
+      </select>
+    </div>
+
+    <!-- ================= PRODUCT GRID ================= -->
+    <div class="goods-grid" id="goodsGrid"></div>
+  </main>
+
+
+  <!-- ================= FAB CART ================= -->
+  <button class="cart-fab" onclick="toggleCart()">🛍 Кошик <span id="fabCount">0</span></button>
+
+
+  <!-- ================= CART PANEL ================= -->
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0;color:var(--accent1)">Кошик</h3>
+      <div>
+        <button class="btn-ghost" onclick="clearCart()">Очистити</button>
+        <button class="btn-ghost" onclick="toggleCart()">Закрити</button>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItemsWrap">
+      <div class="small">Кошик порожній</div>
+    </div>
+
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between">
+        <strong>Разом:</strong>
+        <div id="cartTotal">0 ₴</div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn-primary" style="flex:1" onclick="checkout()">Оформити</button>
+        <button class="btn-ghost" onclick="clearCart()">Видалити все</button>
+      </div>
+    </div>
+
+  </aside>
+
+
+
+  <!-- ================= DIOR STYLE PRODUCT MODAL ================= -->
+  <div id="productModal" class="modal-overlay">
+    <div class="product-modal-box">
+
+      <img id="modalImg" alt="product">
+
+      <div class="modal-info">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+
+        <div class="modal-actions">
+          <button class="modal-add" id="modalAddBtn">Додати в кошик</button>
+          <button class="modal-close" onclick="closeModal()">Закрити</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+<script>
+/* ============================================================
+   ALL PRODUCTS (20 шт)
+   Categories: face, makeup, hair, body, suncare, sets
+============================================================ */
+const products = [
+  {id:1,name:"Laneige Water Sleeping Mask",price:750,cat:"face",desc:"Нічна маска для інтенсивного зволоження.",img:"photo/Молочко.jpg"},
+  {id:2,name:"Innisfree Green Tea Seed Serum",price:690,cat:"face",desc:"Сироватка для глибокого зволоження.",img:"photo/Молочко.jpg"},
+  {id:3,name:"Beauty of Joseon Glow Serum",price:620,cat:"face",desc:"Сироватка з ніацинамідом для сяйва.",img:"photo/Молочко.jpg"},
+  {id:4,name:"COSRX Advanced Snail 96 Essence",price:670,cat:"face",desc:"Есенція з муцином равлика.",img:"photo/Молочко.jpg"},
+  {id:5,name:"Missha Night Repair",price:840,cat:"face",desc:"Відновлююча нічна сироватка.",img:"photo/Молочко.jpg"},
+
+  {id:6,name:"3CE Velvet Lip Tint",price:410,cat:"makeup",desc:"Оксамитовий тинт із матовим ефектом.",img:"photo/Молочко.jpg"},
+  {id:7,name:"Clio Kill Cover Cushion",price:690,cat:"makeup",desc:"Кушон з високим покриттям.",img:"photo/Молочко.jpg"},
+  {id:8,name:"Banila Co Clean It Zero",price:640,cat:"makeup",desc:"Балізм для зняття макіяжу.",img:"photo/Молочко.jpg"},
+
+  {id:9,name:"Lador Keratin Power Glue",price:430,cat:"hair",desc:"Відновлюючий догляд для волосся.",img:"photo/Молочко.jpg"},
+  {id:10,name:"Some By Mi Hair Serum",price:480,cat:"hair",desc:"Сироватка для пошкодженого волосся.",img:"photo/Молочко.jpg"},
+
+  {id:11,name:"Benton Aloe Gel",price:360,cat:"body",desc:"Гель алое для тіла.",img:"photo/Молочко.jpg"},
+  {id:12,name:"Aroma Body Scrub",price:540,cat:"body",desc:"Скраб для тіла натуральний.",img:"photo/Молочко.jpg"},
+
+  {id:13,name:"RoundLab Birch Sunscreen",price:590,cat:"suncare",desc:"SPF50+ з березовим соком.",img:"photo/Молочко.jpg"},
+  {id:14,name:"Beauty of Joseon Relief Sun",price:520,cat:"suncare",desc:"Легкий ніжний SPF крем.",img:"photo/Молочко.jpg"},
+
+  {id:15,name:"Gift Box: Face Care",price:990,cat:"sets",desc:"Подарунковий набір догляду для обличчя.",img:"photo/Молочко.jpg"},
+  {id:16,name:"Gift Box: Mini Bestsellers",price:790,cat:"sets",desc:"Набір мініатюр.",img:"photo/Молочко.jpg"}
+];
+
+
+
+/* ============================================================
+   CATEGORY SELECT (6 categories)
+============================================================ */
+const catFilter = document.getElementById('catFilter');
+
+const categoryNames = {
+  face:"Догляд за обличчям",
+  makeup:"Макіяж",
+  hair:"Догляд за волоссям",
+  body:"Догляд за тілом",
+  suncare:"Сонцезахист",
+  sets:"Подарункові набори"
+};
+
+const catSet = new Set(products.map(p => p.cat));
+
+[...catSet].forEach(c => {
+  const opt = document.createElement('option');
+  opt.value = c;
+  opt.textContent = categoryNames[c];
+  catFilter.appendChild(opt);
+});
+
+
+
+/* ============================================================
+   RENDER PRODUCTS
+============================================================ */
+const grid = document.getElementById('goodsGrid');
+
+function renderProducts(list){
+  grid.innerHTML = (list||products).map(p => `
+    <article class="product">
+      <img src="${p.img}" alt="${p.name}">
+      <div class="product-body">
+
+        <div class="p-block">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+        </div>
+
+        <div class="product-foot">
+          <div class="price">${p.price} ₴</div>
+          <div class="controls">
+            <button class="btn-detail" onclick="openModal(${p.id})">Детальніше</button>
+            <button class="btn-cart" onclick="addToCart(${p.id})">У кошик</button>
+          </div>
+        </div>
+
+      </div>
+    </article>
+  `).join('');
+}
+
+renderProducts();
+
+
+
+/* ============================================================
+   SEARCH + FILTER
+============================================================ */
+document.getElementById('searchInput').addEventListener('input', applyFilters);
+catFilter.addEventListener('change', applyFilters);
+
+function applyFilters(){
+  const q = searchInput.value.trim().toLowerCase();
+  const cat = catFilter.value;
+
+  let list = products.slice();
+
+  if(cat) list = list.filter(p => p.cat === cat);
+  if(q) list = list.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.desc.toLowerCase().includes(q)
+  );
+
+  renderProducts(list);
+}
+
+
+
+/* ============================================================
+   CART
+============================================================ */
+let state = { cart: [] };
+
+function addToCart(id){
+  const prod = products.find(p => p.id === id);
+  const found = state.cart.find(i => i.id === id);
+
+  if(found) found.qty++;
+  else state.cart.push({...prod, qty:1});
+
+  renderCart();
+  flashFAB();
+}
+
+function removeOne(id){
+  const item = state.cart.find(i => i.id === id);
+  if(item.qty > 1) item.qty--;
+  else state.cart = state.cart.filter(i => i.id !== id);
+  renderCart();
+}
+
+function removeAllOf(id){
+  state.cart = state.cart.filter(i => i.id !== id);
+  renderCart();
+}
+
+function clearCart(){
+  if(confirm("Очистити кошик?")){
+    state.cart = [];
+    renderCart();
+  }
+}
+
+function renderCart(){
+  const wrap = document.getElementById("cartItemsWrap");
+  const fab  = document.getElementById("fabCount");
+  
+  wrap.innerHTML = "";
+
+  if(!state.cart.length){
+    wrap.innerHTML = `<div class="small">Кошик порожній</div>`;
+    document.getElementById("cartTotal").textContent = "0 ₴";
+    fab.textContent = "0";
+    return;
+  }
+
+  let total = 0;
+
+  state.cart.forEach(it=>{
+    total += it.price * it.qty;
+
+    wrap.innerHTML += `
+      <div class="cart-item">
+        <img src="${it.img}">
+        <div style="flex:1">
+          <strong>${it.name}</strong>
+          <div class="small">${it.qty} × ${it.price} ₴</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn-ghost" onclick="addToCart(${it.id})">+</button>
+          <button class="btn-ghost" onclick="removeOne(${it.id})">−</button>
+          <button class="btn-ghost" onclick="removeAllOf(${it.id})">✕</button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("cartTotal").textContent = total + " ₴";
+  fab.textContent = state.cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function toggleCart(){
+  document.getElementById("cartPanel").classList.toggle("open");
+  renderCart();
+}
+
+function checkout(){
+  if(!state.cart.length) return alert("Кошик порожній");
+  alert("Замовлення оформлено! (демо)");
+  state.cart = [];
+  renderCart();
+}
+
+
+
+/* ============================================================
+   MODAL
+============================================================ */
+function openModal(id){
+  const p = products.find(x=>x.id===id);
+
+  modalImg.src = p.img;
+  modalTitle.textContent = p.name;
+  modalDesc.textContent = p.desc + " — " + p.price + " ₴";
+
+  modalAddBtn.onclick = ()=>{
+    addToCart(id);
+    closeModal();
+    toggleCart(true);
+  };
+
+  document.getElementById("productModal").style.display = "flex";
+}
+
+function closeModal(){
+  document.getElementById("productModal").style.display = "none";
+}
+
+
+
+/* ============================================================
+   FAB ANIMATION
+============================================================ */
+function flashFAB(){
+  const el = document.querySelector(".cart-fab");
+  el.animate(
+    [{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],
+    {duration:260}
+  );
+}
+
+
+
+/* ============================================================
+   LOAD ?cat=... FROM CATEGORIES PAGE
+============================================================ */
+(function(){
+  const params = new URLSearchParams(location.search);
+  const cat = params.get("cat");
+
+  if(cat){
+    catFilter.value = cat;
+    applyFilters();
+    window.scrollTo({top:180,behavior:"smooth"});
+  }
+})();
+</script>
+<script>
+  // LOAD SAVED THEME
+  const savedTheme = localStorage.getItem("aura_theme") || "dark";
+  document.body.classList.add(savedTheme);
+
+  const themeToggle = document.querySelector(".theme-toggle");
+  if (savedTheme === "light") themeToggle.classList.add("light");
+
+  function toggleTheme() {
+    const isDark = document.body.classList.contains("dark");
+    const newTheme = isDark ? "light" : "dark";
+
+    document.body.classList.remove(isDark ? "dark" : "light");
+    document.body.classList.add(newTheme);
+
+    themeToggle.classList.toggle("light");
+    localStorage.setItem("aura_theme", newTheme);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA SKIN — Натуральна косметика</title>
+
+  <!-- GLOBAL CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <header>
+  <div class="brand">💜 AuraSkin</div>
+ <div class="brand">💜 AuraSkin</div>
+  <div class="brand">💜 AuraSkin</div>
+  <nav>
+    <a href="index.html" class="active">Головна</a>
+    <a href="categories.html">Категорії</a>
+    <a href="goods.html">Товари</a>
+    <a href="about.html">Про нас</a>
+    <a href="account.html">Кабінет</a>
+  </nav>
+
+  <div class="header-right">
+
+    <!-- NEW THEME SWITCH -->
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <div class="toggle-circle"></div>
+    </div>
+
+    <button id="logoutGlobal" class="btn-ghost" style="display:none;">Вийти</button>
+    <button class="cart-btn" onclick="toggleCart()">🛍 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <h1>Твоя краса починається з догляду 💖</h1>
+    <p>
+      Натуральна косметика AURA SKIN створена, щоб підкреслити твою природну чарівність.
+      Відчуй ніжність природи у кожному дотику.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="categories.html">🌸 Категорії</a>
+      <a href="goods.html">🛍 Переглянути товари</a>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features">
+    <div class="feature">
+      <h3>🌿 Натуральні інгредієнти</h3>
+      <p>Лише чисті рослинні екстракти без шкідливих добавок.</p>
+    </div>
+
+    <div class="feature">
+      <h3>💧 Турбота про тебе</h3>
+      <p>Формули створені для комфорту та балансу шкіри.</p>
+    </div>
+
+    <div class="feature">
+      <h3>✨ Стиль та естетика</h3>
+      <p>Косметика — це спосіб підкреслити унікальність.</p>
+    </div>
+
+    <div class="feature">
+      <h3>♻️ Еко-дружність</h3>
+      <p>Пакування, що не шкодить планеті.</p>
+    </div>
+  </section>
+
+  <!-- ================= POPULAR PRODUCTS ================= -->
+  <section class="container" style="margin-top:40px;">
+    <h2 style="margin-bottom:20px;">Популярні товари</h2>
+
+    <div class="product-list">
+
+      <div class="product-card">
+        <img src="photo/крем.webp" alt="Крем для обличчя">
+        <div class="product-info">
+          <h4>Крем для обличчя RoseCare</h4>
+          <p>Ніжне зволоження з ароматом троянди</p>
+
+          <div class="product-foot">
+            <button class="btn-detail" onclick="window.location.href='goods.html'">Детальніше</button>
+            <button class="btn-cart" onclick="addToCart({id:1,name:'Крем RoseCare',price:249})">У кошик</button>
+          </div>
+        </div>
+      </div>
+
+            <!-- НОВИЙ ТОВАР 4 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="">
+        <div class="product-info">
+          <h4>Гель для вмивання FreshBloom</h4>
+          <p>Делікатне очищення з алое та огірком</p>
+
+          <div class="product-foot">
+            <button class="btn-detail" onclick="window.location.href='goods.html'">Детальніше</button>
+            <button class="btn-cart" onclick="addToCart({id:4,name:'Гель FreshBloom',price:189})">У кошик</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- НОВИЙ ТОВАР 5 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=600&q=80" alt="">
+        <div class="product-info">
+          <h4>Тонік AquaBalance</h4>
+          <p>Відновлення pH-балансу та зволоження</p>
+
+          <div class="product-foot">
+            <button class="btn-detail" onclick="window.location.href='goods.html'">Детальніше</button>
+            <button class="btn-cart" onclick="addToCart({id:5,name:'Тонік AquaBalance',price:159})">У кошик</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- НОВИЙ ТОВАР 6 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1600334129128-685cdb8182d2?auto=format&fit=crop&w=600&q=80" alt="">
+        <div class="product-info">
+          <h4>Крем нічний DeepRestore</h4>
+          <p>Глибоке живлення під час сну</p>
+
+          <div class="product-foot">
+            <button class="btn-detail" onclick="window.location.href='goods.html'">Детальніше</button>
+            <button class="btn-cart" onclick="addToCart({id:6,name:'Крем DeepRestore',price:289})">У кошик</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- НОВИЙ ТОВАР 7 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=600&q=80" alt="">
+        <div class="product-info">
+          <h4>Пілінг SoftPeel</h4>
+          <p>Оновлення шкіри без подразнення</p>
+
+          <div class="product-foot">
+            <button class="btn-detail" onclick="window.location.href='goods.html'">Детальніше</button>
+            <button class="btn-cart" onclick="addToCart({id:7,name:'Пілінг SoftPeel',price:229})">У кошик</button>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    © <span id="year"></span> AURA SKIN — створено з любов’ю 🌷
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+<script>
+  // LOAD SAVED THEME
+  const savedTheme = localStorage.getItem("aura_theme") || "dark";
+  document.body.classList.add(savedTheme);
+
+  const themeToggle = document.querySelector(".theme-toggle");
+  if (savedTheme === "light") themeToggle.classList.add("light");
+
+  function toggleTheme() {
+    const isDark = document.body.classList.contains("dark");
+    const newTheme = isDark ? "light" : "dark";
+
+    document.body.classList.remove(isDark ? "dark" : "light");
+    document.body.classList.add(newTheme);
+
+    themeToggle.classList.toggle("light");
+    localStorage.setItem("aura_theme", newTheme);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA SKIN — Про нас</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="navbar">
+    <h1>💜 AuraSkin</h1>
+
+    <nav>
+      <a href="index.html" class="nav-link">Головна</a>
+      <a href="categories.html" class="nav-link">Категорії</a>
+      <a href="goods.html" class="nav-link">Товари</a>
+      <a href="about.html" class="nav-link active">Про нас</a>
+      <a href="account.html" class="nav-link">Кабінет</a>
+    </nav>
+
+    <div class="header-right">
+      <button id="logoutGlobal" class="logout-btn" style="display:none;">Вийти</button>
+      <button class="cart-btn" onclick="toggleCart()">🛍 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+
+  <!-- ================= HERO ================= -->
+<section class="hero hero-about">
+  <h1 class="hero-title">✨ Про AuraSkin</h1>
+  <p class="hero-subtitle">Натхнення. Наука. Догляд. Гармонія краси в кожному дотику.</p>
+</section>
+
+
+
+
+  <!-- ================= ABOUT CONTENT ================= -->
+  <section class="about-wrapper">
+
+    <!-- LEFT CONTENT -->
+    <div class="about-left">
+
+      <div class="about-top">
+        <span class="tagline">Натуральність • Турбота • Естетика</span>
+        <h1 class="about-title">Краса починається всередині 💜</h1>
+        <p class="about-subtext">
+          Ми створюємо догляд, який поєднує сучасні технології, природні інгредієнти 
+          та чуттєву естетику, щоб ти могла відчути гармонію власної краси.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h3>Наша історія</h3>
+        <p>
+          AuraSkin народилась з ідеї зробити догляд за собою приємним ритуалом. 
+          Ми створюємо косметику, що підкреслює природність, а не приховує її.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h3>Наш підхід</h3>
+        <p>
+          Ми працюємо лише з сертифікованими компонентами, дбаємо про екологію та 
+          створюємо продукти, яким довіряють тисячі клієнтів по всій Україні.
+        </p>
+      </div>
+
+      <div class="about-section features-icons">
+        <div class="f-icon">
+          🌿 <span>Натуральні інгредієнти</span>
+        </div>
+        <div class="f-icon">
+          🧪 <span>Дерматологічно протестовано</span>
+        </div>
+        <div class="f-icon">
+          ♻️ <span>Екологічне виробництво</span>
+        </div>
+      </div>
+
+      <div class="about-contacts">
+        <h3>Контакти</h3>
+        <div class="contact-item">📍 Київ, Україна</div>
+        <div class="contact-item">☎️ +38 (098) 765-43-21</div>
+        <div class="contact-item">✉️ hello@auraskin.ua</div>
+      </div>
+
+      <a href="categories.html" class="btn-large">✨ Переглянути товари</a>
+
+    </div>
+
+    <!-- RIGHT PHOTO -->
+    <div class="about-right">
+      <div class="about-photo">
+        <img src="photo/shop_cosmetea.jpg" alt="AuraSkin boutique">
+      </div>
+    </div>
+
+  </section>
+
+<!-- ================= BRAND VALUES ================= -->
+<section class="values-section">
+  <h2 class="section-title">💎 Наші цінності</h2>
+  <p class="section-subtitle">Те, що робить AuraSkin унікальною</p>
+
+  <div class="values-grid">
+
+    <div class="value-card fade-in">
+      <div class="v-icon">🌿</div>
+      <h3>Натуральність</h3>
+      <p>Ми обираємо тільки чисті та сертифіковані інгредієнти.</p>
+    </div>
+
+    <div class="value-card fade-in">
+      <div class="v-icon">🧪</div>
+      <h3>Науковість</h3>
+      <p>Формули створені технологами та дерматологами.</p>
+    </div>
+
+    <div class="value-card fade-in">
+      <div class="v-icon">💜</div>
+      <h3>Турбота</h3>
+      <p>Кожен продукт створено з любов’ю та увагою до деталей.</p>
+    </div>
+
+    <div class="value-card fade-in">
+      <div class="v-icon">♻️</div>
+      <h3>Екологія</h3>
+      <p>Ми мінімізуємо відходи та підтримуємо sustainable-виробництво.</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<section class="reviews-section">
+  <h2 class="section-title">💬 Відгуки наших клієнтів</h2>
+  <p class="section-subtitle">Ми цінуємо кожен досвід та вашу довіру</p>
+
+  <div class="reviews-carousel" id="reviewsCarousel">
+
+    <div class="review-card">
+      <p class="review-text">
+        “Найкраща косметика, яку я пробувала! Шкіра стала більш зволоженою вже через декілька днів.”
+      </p>
+      <div class="review-author">— Анастасія</div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">
+        “Сервіс на висоті, доставка швидка, а упаковка така красива, що не хотілося розгортати!”
+      </p>
+      <div class="review-author">— Олена</div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">
+        “Користуюсь серумом щодня. Ефект чудовий — шкіра більш рівна і свіжа.”
+      </p>
+      <div class="review-author">— Марія</div>
+    </div>
+
+    <div class="review-card">
+      <p class="review-text">
+        “Якість просто топ! Взяла набір для обличчя — задоволена на 100%.”
+      </p>
+      <div class="review-author">— Катерина</div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ================= MAP SECTION ================= -->
+<section class="map-section">
+  <h2 class="map-title">📍 Ми знаходимось тут</h2>
+
+  <div class="map-wrapper">
+    <iframe
+      class="gmap"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2539.9963741356423!2d30.52380027614552!3d50.45008468785337!2m3!1f0!2f0!3f0!3m2!1i1024!
+      2i768!4f13.1!3m3!1m2!1s0x40d4ce517f6b2f17%3A0x89fd44c46cfbdbfe!2z0JrQvtC70LvQtdC90LjRjywg0LrQvtC80L_QsNGC0LXRig!5e0!3m2!1suk!2sua!
+      4v1708350000000!5m2!1suk!2sua"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+
+
+
+  <!-- ================= CART PANEL ================= -->
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="margin:0;color:var(--accent1)">Кошик</h3>
+      <div>
+        <button class="btn-ghost" onclick="clearCart()">Очистити</button>
+        <button class="btn-ghost" onclick="toggleCart()">Закрити</button>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItemsWrap">
+      <div class="small">Кошик порожній</div>
+    </div>
+
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between">
+        <strong>Разом:</strong>
+        <div id="cartTotal">0 ₴</div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn-primary" style="flex:1" onclick="checkout()">Оформити</button>
+        <button class="btn-ghost" onclick="clearCart()">Видалити все</button>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- FLOATING CART BUTTON -->
+  <button class="cart-fab" onclick="toggleCart()">🛍 Кошик <span id="fabCount">0</span></button>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    © <span id="year"></span> AURA SKIN — створено з любов’ю 💜
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

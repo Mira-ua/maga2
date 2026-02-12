@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraSkin — Мій профіль</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ================= PROFILE PAGE STYLE ================= */
+
+    .profile-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .profile-header h2 {
+      font-size: 34px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--accent1);
+    }
+
+    .profile-card {
+      display: flex;
+      background: var(--panel);
+      padding: 24px;
+      border-radius: 18px;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    .profile-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent1);
+    }
+
+    .profile-card .info h3 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .profile-card .info p {
+      margin: 3px 0;
+      color: var(--muted);
+    }
+
+    /* ====== BUTTON MENU ====== */
+
+    .profile-menu {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .menu-btn {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--panel);
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.25s;
+      color: white;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+
+    .menu-btn:hover {
+      background: var(--accent1);
+      color: #111;
+      transform: translateY(-3px);
+    }
+
+    /* ===== ORDERS ===== */
+
+    .orders-block {
+      margin-top: 50px;
+    }
+
+    .orders-block h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      color: var(--accent1);
+    }
+
+    .order-empty {
+      padding: 20px;
+      background: var(--panel);
+      border-radius: 12px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* ===== LOGOUT BUTTON ===== */
+
+    .logout-btn-big {
+      margin-top: 32px;
+      display: block;
+      width: 100%;
+      padding: 14px 0;
+      border-radius: 12px;
+      font-size: 18px;
+      background: #ff5c80;
+      border: none;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .logout-btn-big:hover {
+      background: #ff3e68;
+    }
+
+    /* ===== THEME TOGGLE ===== */
+
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      background: var(--panel);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--accent1);
+      transition: 0.25s;
+      margin-right: 15px;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent1);
+      color: #111;
+      transform: translateY(-2px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <h1>💜 AuraSkin</h1>
+
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="categories.html">Категорії</a>
+      <a href="goods.html">Товари</a>
+      <a href="about.html">Про нас</a>
+      <a href="profile.html" class="active">Профіль</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+      </div>
+
+      <button onclick="logout()" class="logout-btn">Вийти</button>
+      <button class="cart-btn" onclick="window.location.href='cart.html'">🛍 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+
+  <main class="profile-container">
+
+    <!-- TITLE -->
+    <div class="profile-header">
+      <h2>👤 Мій профіль</h2>
+      <p style="color:var(--muted)">Ваш особистий кабінет AuraSkin 💜</p>
+    </div>
+
+    <!-- PROFILE CARD -->
+    <div class="profile-card">
+      <img id="avatar" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e" alt="avatar">
+      <div class="info">
+        <h3 id="username">Ім’я користувача</h3>
+        <p>Email: <span id="user-email"></span></p>
+        <p>Дата реєстрації: <span id="reg-date"></span></p>
+      </div>
+    </div>
+
+    <!-- MENU BUTTONS -->
+    <div class="profile-menu">
+      <div class="menu-btn" onclick="location.href='goods.html'">🛍 Переглянути товари</div>
+      <div class="menu-btn" onclick="location.href='categories.html'">📦 Каталог продукції</div>
+      <div class="menu-btn" onclick="location.href='about.html'">💜 Про нас</div>
+      <div class="menu-btn" onclick="location.href='cart.html'">🛒 Кошик</div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="orders-block">
+      <h3>🧾 Мої замовлення</h3>
+      <div id="orders" class="order-empty">Наразі немає замовлень.</div>
+    </div>
+
+    <button class="logout-btn-big" onclick="logout()">Вийти з акаунту</button>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> AuraSkin — створено з любов’ю 💜
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const user = JSON.parse(localStorage.getItem("aura_user"));
+
+    if (!user) {
+      window.location.href = "account.html";
+    } else {
+      document.getElementById("username").textContent = user.name;
+      document.getElementById("user-email").textContent = user.email;
+      document.getElementById("reg-date").textContent = user.regDate;
+    }
+
+    function logout() {
+      localStorage.removeItem("aura_user");
+      window.location.href = "account.html";
+    }
+  </script>
+
+  <!-- ===== THEME LOGIC ===== -->
+  <script>
+    const savedTheme = localStorage.getItem("aura_theme") || "dark";
+    document.body.classList.add(savedTheme);
+    updateIcon(savedTheme);
+
+    function toggleTheme() {
+      const isDark = document.body.classList.contains("dark");
+      const newTheme = isDark ? "light" : "dark";
+
+      document.body.classList.remove(isDark ? "dark" : "light");
+      document.body.classList.add(newTheme);
+
+      localStorage.setItem("aura_theme", newTheme);
+      updateIcon(newTheme);
+    }
+
+    function updateIcon(theme) {
+      document.getElementById("themeIcon").textContent =
+        theme === "dark" ? "🌙" : "☀️";
+    }
+  </script>
+
+</body>
+</html>
